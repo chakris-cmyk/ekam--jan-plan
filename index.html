@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekam · Rashi Phal Meta Ads Plan · January 2027</title>
+<style>
+:root{
+  --saffron:#E8711A; --saffron-d:#C2570C; --cream:#FBF6EF; --ink:#2B2118; --muted:#7A6A5C;
+  --purple:#2A1B4D; --purple2:#4B2E7A; --line:#EADBCB; --card:#fff;
+  --low:#2E8B57; --med:#D99100; --high:#C0392B;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI","Nirmala UI",system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:rgba(251,246,239,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:14px;padding:12px 24px 6px;max-width:1280px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;color:var(--saffron);font-weight:700;font-size:26px;letter-spacing:.5px}
+.logo svg{width:34px;height:34px}
+.sub{color:var(--muted);font-size:14px}
+nav{display:flex;gap:6px;padding:6px 24px 12px;max-width:1280px;margin:0 auto;overflow-x:auto}
+nav button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;white-space:nowrap;color:var(--ink)}
+nav button.on{background:var(--saffron);border-color:var(--saffron);color:#fff;font-weight:600}
+main{max-width:1280px;margin:0 auto;padding:22px 24px 60px}
+section{display:none;animation:fade .25s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:26px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:980px){.g3,.g4,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tile{text-align:left}
+.tile .n{font-size:30px;font-weight:700;color:var(--saffron-d)}
+.tile .l{color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(120deg,var(--purple),var(--purple2));color:#fff;border-radius:20px;padding:26px 28px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+.hero h1{margin:0;font-size:30px}
+.hero p{margin:6px 0 0;opacity:.85}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.pill.o{background:#FBE3CF;color:var(--saffron-d)}
+.quote{border-left:4px solid var(--saffron);background:#fff;border-radius:12px;padding:16px 18px;font-size:17px}
+.risk{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;color:#fff;white-space:nowrap}
+.risk.LOW{background:var(--low)} .risk.MED{background:var(--med)} .risk.HIGH{background:var(--high)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:13px}
+button.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+small,.mut{color:var(--muted)}
+/* calculator */
+.calc label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+.calc input[type=range]{width:100%;accent-color:var(--saffron)}
+.calc .out{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap}
+.calc .out div{background:var(--cream);border-radius:12px;padding:10px 14px;flex:1;min-width:120px}
+.calc .big{font-size:24px;font-weight:700}
+.ok{color:var(--low)} .bad{color:var(--high)} .meh{color:var(--med)}
+/* campaigns */
+.camp{position:relative;overflow:hidden}
+.camp:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.camp h3{margin:0 0 2px;font-size:19px}
+.code{font-family:Consolas,monospace;font-size:12px;background:var(--cream);border:1px dashed var(--line);border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px;word-break:break-all}
+.code button{border:none;background:var(--ink);color:#fff;border-radius:6px;font-size:11px;padding:3px 8px;flex-shrink:0}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin-top:12px;font-size:14px}
+.kv b{font-weight:600;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+.set{display:grid;grid-template-columns:200px 1fr;gap:4px 14px;margin-top:10px;font-size:14px}
+.set div:nth-child(odd){color:var(--muted)}
+.set div{padding:5px 0;border-bottom:1px solid #f3e9de}
+/* videos */
+.vwrap{display:grid;grid-template-columns:250px 330px 1fr;gap:20px;align-items:start}
+@media(max-width:1100px){.vwrap{grid-template-columns:1fr}}
+.vlist{display:flex;flex-direction:column;gap:8px}
+.vitem{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px}
+.vitem.on{border-color:var(--saffron);box-shadow:0 0 0 2px #fbd2b1}
+.vitem .t{font-weight:600;font-size:14px}
+.vitem .m{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:12px;color:var(--muted)}
+.langs{display:flex;gap:6px;margin-bottom:12px}
+.langs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 14px}
+.langs button.on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.phone{width:300px;height:600px;border-radius:38px;background:#111;padding:12px;box-shadow:0 20px 40px rgba(42,27,77,.25);margin:0 auto;position:relative}
+.screen{width:100%;height:100%;border-radius:28px;overflow:hidden;position:relative;background:#222;color:#fff}
+.bar{position:absolute;top:0;left:0;right:0;display:flex;gap:3px;padding:10px 12px;z-index:5}
+.bar span{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.bar span i{display:block;height:100%;width:0;background:#fff}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 18px 30px;text-align:center}
+.scene.ai{background:radial-gradient(circle at 50% 30%,#6b4a2e,#2b2118)}
+.scene .emoji{font-size:64px;margin-bottom:10px}
+.scene .desc{font-size:12px;opacity:.85;max-width:240px}
+.ost{position:absolute;left:14px;right:14px;top:30%;background:rgba(0,0,0,.55);border-radius:12px;padding:10px 12px;font-weight:700;font-size:19px;line-height:1.3;z-index:4}
+.tag{position:absolute;bottom:12px;left:12px;font-size:10px;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 6px;z-index:4}
+.time{position:absolute;bottom:12px;right:12px;font-size:10px;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 6px;z-index:4}
+/* app mocks */
+.mock{width:100%;border-radius:16px;padding:14px;text-align:left;font-size:12px}
+.mock.hc{background:linear-gradient(135deg,#3b2366,#6a3a7a);margin-top:110px}
+.mock.hc .h{font-weight:700;font-size:15px;margin-bottom:8px}
+.mock .row{margin:4px 0}
+.mock .btn{display:inline-block;margin-top:10px;background:var(--saffron);border-radius:999px;padding:7px 14px;font-weight:700}
+.dark{background:linear-gradient(#1a1240,#2d1d5c)}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:120px;width:100%}
+.ring{width:56px;height:56px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-weight:700;font-size:18px;background:conic-gradient(var(--rc) calc(var(--v)*1%),rgba(255,255,255,.12) 0);position:relative}
+.ring:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#1f1548}
+.ring span{position:relative;z-index:1}
+.rl{font-size:10px;margin-top:4px;opacity:.85}
+.audio{margin-top:auto;margin-bottom:40px;width:100%;background:linear-gradient(90deg,#f5a04a,#f6c66b);color:#2b2118;border-radius:18px;padding:12px;display:flex;align-items:center;gap:10px;text-align:left}
+.audio .pl{width:40px;height:40px;border-radius:50%;background:#1a1240;color:#fff;display:grid;place-items:center}
+.tabs3{display:flex;background:#2a2060;border-radius:999px;padding:4px;margin-top:70px;font-size:12px;width:100%}
+.tabs3 span{flex:1;padding:6px;border-radius:999px}
+.tabs3 span.on{background:linear-gradient(90deg,#f5a04a,#f6c66b);color:#2b2118;font-weight:700}
+.panch{background:linear-gradient(135deg,#6b3a1e,#4a2716);margin-top:110px}
+.endc{background:linear-gradient(160deg,#fff3e6,#fde0c4);color:var(--ink)}
+.endc .lg{font-size:38px;color:var(--saffron);font-weight:700}
+.gp{margin-top:14px;background:#000;color:#fff;border-radius:8px;padding:6px 12px;font-size:12px}
+.chat{background:#efe6da;color:var(--ink)}
+.bubble{background:#fff;border-radius:10px;padding:8px 10px;margin:6px 0;text-align:left;font-size:12px;max-width:220px;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.ctrl{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.ctrl button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px}
+.ctrl button.pp{background:var(--saffron);color:#fff;border-color:var(--saffron);min-width:90px}
+.vo{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.vo b{font-size:12px;color:var(--muted);display:block;margin-bottom:2px;font-weight:600}
+.scenes{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sc{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer}
+.sc.on{border-color:var(--saffron);background:#fff8f1}
+.sc .tt{font-size:12px;font-weight:700;color:var(--saffron-d)}
+.sc .ai{font-size:12px;color:var(--muted);margin-top:4px;font-style:italic}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dh{font-size:12px;color:var(--muted);text-align:center;font-weight:600}
+.day{min-height:78px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px;font-size:12px;cursor:pointer;text-align:left}
+.day .d{font-weight:700;font-size:14px}
+.day.ev{border-color:var(--saffron)}
+.day.fest{background:#fff1e3}
+.day.ops{background:#eef6ff;border-color:#9cc3ef}
+.day.on{box-shadow:0 0 0 2px var(--saffron)}
+.day .e{margin-top:3px;line-height:1.2}
+.empty{background:transparent;border:none;cursor:default}
+/* weeks */
+.steps{display:flex;gap:0;margin:10px 0 18px;position:relative}
+.step{flex:1;text-align:center;position:relative;cursor:pointer;background:none;border:none;padding:0}
+.step .dot{width:42px;height:42px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:#fff;border:2px solid var(--line);font-weight:700;position:relative;z-index:1}
+.step.on .dot{background:var(--saffron);border-color:var(--saffron);color:#fff}
+.step:before{content:"";position:absolute;top:21px;left:-50%;right:50%;height:2px;background:var(--line)}
+.step:first-child:before{display:none}
+.step .lb{font-size:12px;margin-top:6px;color:var(--muted)}
+.progress{height:14px;background:#f0e4d6;border-radius:999px;overflow:hidden;margin:6px 0 2px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--saffron),#f5b56b);transition:width .4s}
+ul.tasks{margin:8px 0 0;padding-left:20px}
+ul.tasks li{margin:5px 0}
+.rule{display:flex;flex-direction:column;gap:6px}
+.rule .if{font-size:13px;color:var(--muted)}
+.rule .then{font-weight:600}
+/* funnel */
+.fun{display:flex;flex-direction:column;gap:8px}
+.fb{display:flex;align-items:center;gap:12px}
+.fb .bar2{height:40px;border-radius:10px;background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;display:flex;align-items:center;padding:0 12px;font-weight:700;min-width:70px}
+.fb .lbl{font-size:13px;color:var(--muted)}
+.journey{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:980px){.journey{grid-template-columns:repeat(2,1fr)}}
+.jd{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px}
+.jd .dd{font-weight:700;color:var(--saffron-d)}
+/* policy */
+.do li,.dont li{margin:6px 0}
+.do{border-top:5px solid var(--low)} .dont{border-top:5px solid var(--high)}
+table.hk{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+table.hk th{background:#FBE3CF;text-align:left;padding:8px 10px;font-size:13px}
+table.hk td{padding:8px 10px;border-top:1px solid #f1e5d8;vertical-align:top}
+/* checklist */
+.chk{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--low);margin-top:2px}
+.chk.done{opacity:.55;text-decoration:line-through}
+.lvl{margin-top:16px}
+.lv{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--saffron-d);margin-bottom:2px}
+table.ads{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+table.ads th{background:#FBE3CF;text-align:left;padding:7px 8px;font-size:12px}
+table.ads td{padding:6px 8px;border-top:1px solid #f1e5d8;vertical-align:middle}
+table.ads tr.grp td{background:var(--cream);font-weight:700;color:var(--purple);padding-top:10px}
+.astile{cursor:pointer;font:inherit;color:inherit}
+.astile.sel{box-shadow:0 0 0 3px var(--c)}
+.adcard{padding:16px}
+button.mini{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12px;padding:2px 8px;margin-left:4px}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+.en{font-size:12px;color:#6b6b6b;font-style:italic;margin-top:2px}
+/* greetings */
+.gcard{width:100%;border-radius:16px;padding:16px 12px;text-align:center;background:linear-gradient(170deg,#ffcf73,#f07a2a 60%,#b9431c);color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.35);position:relative}
+.gcard .gg{font-size:46px;line-height:1.1}.gcard .gt{font-size:22px;font-weight:700;margin-top:4px}.gcard .gs{font-size:13px;opacity:.95}
+.gcard .gn{margin-top:10px;font-weight:700;font-size:15px;background:rgba(0,0,0,.25);border-radius:8px;padding:4px 8px;display:inline-block}
+.gcard .wm{position:absolute;right:8px;bottom:6px;font-size:9px;opacity:.85}
+.gname{margin-top:10px;background:#fff;color:var(--ink);border-radius:10px;padding:8px 10px;font-size:13px;text-align:left;border:2px solid var(--saffron)}
+.grow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}.grow.g5{grid-template-columns:repeat(3,1fr)}
+.mini3{border-radius:12px;padding:10px 4px;font-size:12px;font-weight:700;color:#fff;text-align:center}.mini3 b{display:block;font-size:26px}
+.cswitch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+.cswitch button{font:inherit;color:inherit;text-align:left;cursor:pointer}.cswitch button.sel{box-shadow:0 0 0 3px var(--c)}
+.newtag{display:inline-block;background:#1F8A70;color:#fff;border-radius:6px;font-size:10px;font-weight:700;padding:1px 5px;margin-left:4px;vertical-align:middle}
+table.gt2{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}table.gt2 th{background:#FBE3CF;text-align:left;padding:7px 8px;font-size:12px}table.gt2 td{padding:7px 8px;border-top:1px solid #f1e5d8;vertical-align:top}
+.rs li{margin:8px 0}
+.scr{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--cream);border-radius:12px;padding:10px 12px;margin-top:10px}
+.scr small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.go{border:none;background:var(--saffron);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.gstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 12px}.gstats div{background:var(--cream);border-radius:12px;padding:10px 12px;font-size:12px;color:var(--muted)}.gstats b{display:block;font-size:18px;color:var(--ink)}
+.gcopy{margin:10px 0;font-size:14px}.gcopy small{display:block;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-top:8px}
+details.gvis{margin-top:8px;font-size:12px}details.gvis summary{cursor:pointer;font-weight:600;color:var(--saffron-d)}details.gvis p{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="logo"><svg viewBox="0 0 40 40" fill="none" stroke="#E8711A" stroke-width="2"><path d="M20 6c4 5 4 11 0 16-4-5-4-11 0-16z"/><path d="M20 22c-5-2-10-1-13 2 4 3 9 3 13-2zM20 22c5-2 10-1 13 2-4 3-9 3-13-2z"/><path d="M20 22c-3 4-3 8 0 12 3-4 3-8 0-12z"/><circle cx="20" cy="22" r="2"/></svg>ekam</div>
+    <div class="sub">Rashi Phal + Greetings · Meta app promotion · 1 – 31 January 2027</div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main>
+
+<section id="overview">
+  <div class="hero">
+    <div><h1>10,000 installs · 100 paid users</h1><p>Campaign 1 Rashi Phal: 4 ad sets · 8 ads · Hindi, Telugu, Tamil<br>Campaign 2 Greetings: 1 ad set · 2 ads · Hindi · Android · 1 – 31 January 2027</p></div>
+    <span class="pill o">App promotion · Video ads</span>
+  </div>
+  <div class="grid g6">
+    <div class="card tile"><div class="n">₹74,300</div><div class="l">Rashi Phal spend (₹62k – ₹86.8k) + ₹18,600 Greetings</div></div>
+    <div class="card tile"><div class="n">₹7.4</div><div class="l">cost per install needed</div></div>
+    <div class="card tile"><div class="n">₹4 – 4.5</div><div class="l">link CPC to aim for (max ₹7)</div></div>
+    <div class="card tile"><div class="n">4</div><div class="l">ad sets × ₹500–700 / day</div></div>
+    <div class="card tile"><div class="n">8</div><div class="l">Rashi Phal ads at launch (+ 2 Greetings ads)</div></div>
+    <div class="card tile"><div class="n">21–65+</div><div class="l">age, all genders</div></div>
+  </div>
+  </section>
+
+<section id="campaigns">
+  <h2>Campaign setup</h2><p class="lead"><b>2 campaigns.</b> Pick one below. Campaign 1 is the Rashi Phal plan; Campaign 2 is the new Greetings campaign.</p>
+  <div class="cswitch" id="cswitch">
+    <button class="card camp sel" data-c="1" style="--c:var(--purple)"><span class="lv">Campaign 1</span><div style="font-weight:700;font-size:17px">Rashi Phal</div><div class="mut" style="font-size:13px;margin-top:4px">4 ad sets · 8 ads · Hindi, Telugu, Tamil · ₹2,000–2,800 / day</div></button>
+    <button class="card camp" data-c="2" style="--c:#1F8A70"><span class="lv">Campaign 2 · new</span><div style="font-weight:700;font-size:17px">Greetings 🙏</div><div class="mut" style="font-size:13px;margin-top:4px">1 ad set · 2 ads · Hindi · ₹500–700 / day</div></button>
+  </div>
+  <div id="camp1"><p class="lead"><b>1 campaign → 4 ad sets → 2 ads in each ad set (8 ads).</b> Each ad set has its own budget, language and states. Click an ad set to see its ads.</p>
+  <div class="card camp" style="--c:var(--purple)">
+    <span class="lv">1 · Campaign (one only)</span>
+    <div class="code"><span>EKAM_AppPromo_RashiPhal_Installs_Jan27</span><button onclick="cp(this,'EKAM_AppPromo_RashiPhal_Installs_Jan27')">Copy</button></div>
+    <div class="chips" style="margin-top:10px"><span class="chip">Objective: App promotion</span><span class="chip">Optimise for: app installs</span><span class="chip">Budget: on each ad set, not on the campaign</span><span class="chip">1 Jan 00:00 → 31 Jan 23:59 IST</span><span class="chip">Total ₹2,000 – ₹2,800 / day</span></div>
+  </div>
+  <div class="lvl"><span class="lv">2 · Ad sets (4) · click one</span></div>
+  <div class="grid g4" id="asTiles"></div>
+  <div id="asDetail"></div>
+  <details><summary>Campaign-level settings</summary><div class="set" id="setC"></div></details>
+  <details><summary>Ad set-level settings (same for all 4)</summary><div class="set" id="setA"></div></details>
+  <details><summary>Ad-level settings</summary><div class="set" id="setD"></div></details>
+  </div>
+  <div id="camp2" hidden></div>
+</section>
+
+<section id="videos">
+  <h2>Video scripts</h2><p class="lead">Press play to watch each script as a storyboard. Switch language at the top. App scenes are mock-ups of the real Ekam screens; record the real app for production.</p>
+  <div class="vwrap">
+    <div class="vlist" id="vlist"></div>
+    <div>
+      <div class="langs" id="langs"></div>
+      <div class="phone"><div class="screen" id="screen"></div></div>
+      <div class="ctrl"><button id="prev">◀</button><button class="pp" id="pp">▶ Play</button><button id="next">▶▶</button></div>
+      <div class="vo" id="vo"></div>
+    </div>
+    <div id="vinfo"></div>
+  </div>
+</section>
+
+<section id="weeks">
+  <h2>Week by week</h2><p class="lead">Click a week. The bar shows cumulative installs toward 10,000.</p>
+  <div class="steps" id="steps"></div>
+  <div class="grid g2">
+    <div class="card" id="weekInfo"></div>
+    <div class="card"><b>Budget per day</b><div id="weekBudget"></div></div>
+  </div>
+  <h3 style="margin-top:26px">Decision rules</h3>
+  <div class="grid g3" id="rules"></div>
+  <div class="card" style="margin-top:16px"><b>If installs are behind on 15 Jan (below 7,500 for the month)</b>
+    <ul class="tasks"><li>Raise the budget: every extra ₹7,400 ≈ 1,000 installs</li><li>Add Delhi NCR, Jharkhand, Uttarakhand to AS1 (Hindi North). Greetings already runs there: compare both campaigns' CPI</li><li>Test a separate, fully automatic Advantage+ app campaign with the 3 best videos at ₹700/day for 7 days</li><li>Push the in-app WhatsApp share harder</li></ul></div>
+</section>
+
+</main>
+<footer>Ekam · Rashi Phal + Greetings Meta Ads Plan · January 2027 · Full detail: Ekam_RashiPhal_Meta_Ads_Plan_Jan2027.docx (section 5.7 for Greetings)</footer>
+
+<script>
+const CONCEPTS = [{"title":"V01 · \"एक राशि, करोड़ों लोग\" (one sign, crores of people)","len":"20 s (+ 12 s cut)","camps":"AS1, AS2, AS3, AS4 (launch)","who":"Everyone 25 to 60+; the main brand message","insight":"Newspaper, TV and forwarded rashifal is written per sign, so 1 in 12 people get the same day. Ekam reads it from the person's own birth star.","risk":"LOW","hin":[["0–3 s",["Close-up: hands open a Hindi newspaper at a steel breakfast table, chai cup, zoom into a \"आज का राशिफल\" column with 12 small boxes (made-up newspaper name).","AI prompt: \"Close-up of an Indian man's hands opening a Hindi newspaper on a steel breakfast table, morning sunlight, cup of chai, shallow depth of field, vertical 9:16, realistic\""],"अख़बार वाला राशिफल... एक राशि, करोड़ों लोग।","एक राशि = करोड़ों लोग 🤔"],["3–6 s","Motion graphic: the 12 boxes multiply into a crowd of identical tiny people icons.","सबका दिन एक जैसा कैसे हो सकता है?","सबका दिन एक जैसा?"],["6–10 s","Phone slides over the newspaper. Real Ekam home screen recording; zoom on the \"Your Personal Horoscope\" card.","Ekam आपका राशिफल आपके जन्म-नक्षत्र से बनाता है।","आपके जन्म-नक्षत्र से ✨"],["10–16 s","Tap \"See how your day will go\" → Rashi Phal screen: auspicious time pill, then the 4 score rings, then \"Your day ahead\".","आज का शुभ समय, दिन के चार स्कोर, और सूर्योदय से पूरा दिन — एक ही जगह।","शुभ समय • 4 स्कोर • पूरा दिन"],["16–20 s","End card: Ekam logo, phone with the horoscope card, Google Play badge.","Ekam डाउनलोड करें — अपना राशिफल, सिर्फ़ आपके लिए।","Ekam — अभी इंस्टॉल करें · ₹2 से शुरू*"]],"cut":"0–3 s newspaper hook (\"एक राशि, करोड़ों लोग\") → 3–9 s home card + scores (\"Ekam आपके जन्म-नक्षत्र से आपका दिन बताता है\") → 9–12 s end card.","extra":["*Show \"₹2 से शुरू\" only if the ₹2 offer is live in the app. Keep one version without price."],"telNote":"Visual: Telugu newspaper (made-up name), Andhra/Telangana home, filter coffee or tea.","tel":[["0–3 s","పేపర్‌లో రాశి ఫలాలు... ఒక్క రాశి, కోట్ల మంది.","ఒక్క రాశి = కోట్ల మంది 🤔"],["3–6 s","అందరికీ ఒకే రోజు ఎలా అవుతుంది?","అందరికీ ఒకేలా?"],["6–10 s","Ekam మీ జన్మ నక్షత్రం ఆధారంగా మీ రాశి ఫలం చెబుతుంది.","మీ జన్మ నక్షత్రం నుంచి ✨"],["10–16 s","ఈ రోజు శుభ సమయం, రోజులో నాలుగు స్కోర్లు, సూర్యోదయం నుంచి మొత్తం రోజు — ఒకే చోట.","శుభ సమయం • 4 స్కోర్లు • మొత్తం రోజు"],["16–20 s","Ekam డౌన్‌లోడ్ చేయండి — మీ రాశి ఫలం, మీ కోసమే.","Ekam — ఇప్పుడే ఇన్‌స్టాల్ చేయండి"]],"tamNote":"Visual: Tamil newspaper (made-up name), Tamil home, filter coffee tumbler and dabara.","tam":[["0–3 s","பேப்பர்ல ராசி பலன்... ஒரு ராசி, கோடிக்கணக்கான பேர்.","ஒரு ராசி = கோடி பேர் 🤔"],["3–6 s","எல்லாருக்கும் ஒரே நாள் எப்படி இருக்கும்?","எல்லாருக்கும் ஒரே மாதிரி?"],["6–10 s","Ekam உங்க ஜென்ம நட்சத்திரத்தை வைத்து உங்க ராசி பலனை சொல்லுது.","உங்க ஜென்ம நட்சத்திரப்படி ✨"],["10–16 s","இன்றைய நல்ல நேரம், நாளின் நான்கு ஸ்கோர்கள், சூரிய உதயம் முதல் முழு நாள் — ஒரே இடத்தில்.","நல்ல நேரம் • 4 ஸ்கோர் • முழு நாள்"],["16–20 s","Ekam டவுன்லோட் பண்ணுங்க — உங்க ராசி பலன், உங்களுக்காக மட்டும்.","Ekam — இப்போவே இன்ஸ்டால் பண்ணுங்க"]],"tamEn":[["The rasi palan in the newspaper... one sign, crores of people.","One sign = crores of people 🤔"],["How can everyone have the same day?","Same for everyone?"],["Ekam tells your rasi palan from your birth star (janma nakshatram).","From your birth star ✨"],["Today's good time (nalla neram), four scores for the day, and the whole day from sunrise — all in one place.","Good time • 4 scores • whole day"],["Download Ekam — your rasi palan, just for you.","Ekam — install now"]]},{"title":"V02 · \"शुभ समय देख के निकलना\" (check the auspicious time first)","len":"18 s (+ 12 s cut)","camps":"AS1, AS2, AS3, AS4 (launch)","who":"21 to 35 (the son) and 45 to 60 (the mother): two age groups in one story","insight":"Before an interview, signing papers or travel, families still ask \"शुभ समय क्या है?\" and call the pandit ji. The answer is already on the Ekam home screen.","risk":"LOW (never say the work succeeded because of the timing)","hin":[["0–3 s",["Doorway of a modest North Indian home. Mother (~52, cotton saree) holds a bowl of dahi-cheeni; son (~26) in a formal shirt with a file.","AI prompt: \"Indian mother in a cotton saree holding a small steel bowl of curd and sugar at the door of a modest North Indian home, her son in a formal shirt holding a file, warm morning light, realistic, vertical 9:16\""],"माँ: बेटा, आज ज़रूरी काम है — शुभ समय देख के निकलना!","शुभ समय देख के निकलना! 🙏"],["3–6 s","Son checks his watch, worried. Sister (~20) on the sofa holds up her phone.","बेटा: अब पंडित जी को फ़ोन करूँ? बहन: Ekam खोलो ना!","पंडित जी को फ़ोन? 📞"],["6–13 s","Screen recording: Ekam home; glow on \"Auspicious time today 12:14 PM – 1:09 PM\" and \"Go gently 3:00 PM – 4:23 PM\".","Ekam में रोज़ का शुभ समय, आपके जन्म-नक्षत्र के हिसाब से — सीधे होम स्क्रीन पर।","आज का शुभ समय: 12:14 – 1:09"],["13–18 s","Mother smiles and feeds him dahi-cheeni; he leaves calmly. End card.","रोज़ का शुभ समय, हर सुबह आपके फ़ोन पर। Ekam डाउनलोड करें।","Ekam — अभी इंस्टॉल करें"]],"cut":"0–3 s mother's line → 3–9 s home card with the auspicious time → 9–12 s end card.","telNote":"Visual: Telugu home, mother in saree gives kumkum bottu instead of dahi-cheeni.","tel":[["0–3 s","అమ్మ: నాన్నా, ఈ రోజు ముఖ్యమైన పని — మంచి సమయం చూసుకుని బయలుదేరు!","మంచి సమయం చూసుకుని వెళ్ళు! 🙏"],["3–6 s","కొడుకు: పంతులు గారికి ఫోన్ చేయాలా? చెల్లి: Ekam ఓపెన్ చెయ్!","పంతులు గారికి ఫోన్? 📞"],["6–13 s","Ekam లో ప్రతి రోజు శుభ సమయం, మీ జన్మ నక్షత్రం ప్రకారం — నేరుగా హోమ్ స్క్రీన్‌లోనే.","ఈ రోజు శుభ సమయం: 12:14 – 1:09"],["13–18 s","రోజూ శుభ సమయం, ప్రతి ఉదయం మీ ఫోన్‌లో. Ekam డౌన్‌లోడ్ చేయండి.","Ekam — ఇప్పుడే ఇన్‌స్టాల్ చేయండి"]],"tamNote":"Visual: Tamil home with kolam at the door; mother applies vibhuti/kumkum.","tam":[["0–3 s","அம்மா: கண்ணா, இன்னைக்கு முக்கியமான வேலை — நல்ல நேரம் பார்த்து கிளம்பு!","நல்ல நேரம் பார்த்து கிளம்பு! 🙏"],["3–6 s","மகன்: ஜோசியருக்கு போன் பண்ணணுமா? தங்கை: Ekam ஓபன் பண்ணு!","ஜோசியருக்கு போனா? 📞"],["6–13 s","Ekam-ல தினமும் நல்ல நேரம், உங்க ஜென்ம நட்சத்திரப்படி — நேரா ஹோம் ஸ்கிரீன்லயே.","இன்றைய நல்ல நேரம்: 12:14 – 1:09"],["13–18 s","தினமும் நல்ல நேரம், காலையிலேயே உங்க போன்ல. Ekam டவுன்லோட் பண்ணுங்க.","Ekam — இப்போவே இன்ஸ்டால் பண்ணுங்க"]],"tamEn":[["Mother: Kanna (dear), today is important work — check the good time before you leave!","Check the good time, then leave! 🙏"],["Son: Should I call the astrologer? Sister: Just open Ekam!","Call the astrologer? 📞"],["On Ekam, the good time every day, by your birth star — right on the home screen.","Today's good time: 12:14 – 1:09"],["The good time every day, on your phone first thing in the morning. Download Ekam.","Ekam — install now"]]},{"title":"V03 · \"पढ़िए नहीं, सुनिए\" (don't read, listen)","len":"15 s (+ 12 s cut)","camps":"AS1, AS2, AS3, AS4 (launch)","who":"46 to 65+, people who find small text hard to read","insight":"Older users read rashifal every morning but small text is hard. Ekam has a 4-minute \"Listen to your day\" audio.","risk":"LOW","hin":[["0–3 s",["6:30 AM. Grandfather (~62, kurta and woollen shawl) after puja, patting his pockets for his glasses, phone in hand.","AI prompt: \"Elderly Indian man in kurta and woollen shawl searching his pockets for spectacles, holding a smartphone, courtyard with a tulsi plant, winter morning mist, realistic, vertical 9:16\""],"चश्मा कहाँ रख दिया... आज का राशिफल पढ़ूँ कैसे?","चश्मा नहीं मिला? 👓"],["3–9 s","Granddaughter taps \"Listen to your day – 4 min full reading\" on the Ekam Rashi Phal screen; audio waveform animation.","Ekam पर राशिफल पढ़िए नहीं — सुनिए। 4 मिनट में पूरा दिन।","राशिफल सुनिए 🎧 4 मिनट"],["9–15 s","Grandfather on his morning walk, phone at his ear, nodding. Cut to the \"Your day ahead · 6:42 AM\" timeline. End card.","सूर्योदय से रात तक, आपका पूरा दिन। Ekam डाउनलोड करें।","Ekam — सुनिए अपना दिन"]],"cut":"0–3 s glasses hook → 3–9 s audio button → 9–12 s end card.","extra":["Only promise audio \"in your language\" if the 4-minute reading exists in Hindi/Telugu/Tamil."],"telNote":"Visual: grandfather in panche and shawl, Telugu village courtyard.","tel":[["0–3 s","కళ్లద్దాలు ఎక్కడ పెట్టానో... ఈ రోజు రాశి ఫలం ఎలా చదవాలి?","కళ్లద్దాలు దొరకలేదా? 👓"],["3–9 s","Ekam లో రాశి ఫలం చదవక్కర్లేదు — వినండి. 4 నిమిషాల్లో మొత్తం రోజు.","రాశి ఫలం వినండి 🎧 4 నిమిషాలు"],["9–15 s","సూర్యోదయం నుంచి రాత్రి వరకు, మీ మొత్తం రోజు. Ekam డౌన్‌లోడ్ చేయండి.","Ekam — మీ రోజు వినండి"]]},{"title":"V04 · Festival: Kharmas ends / Sankranti (run 8 to 20 January)","len":"20 s (+ 12 s cut)","camps":"AS1 and AS2 (Hindi + overlays), AS3 (Sankranti), AS4 (Pongal). Live 8 Jan; pause after 17 Jan (south) and 20 Jan (north/west)","who":"Families, 31 to 65+","insight":"During Kharmas (to 14 Jan) families wait to start auspicious work: griha pravesh, purchases, weddings. After Sankranti everyone asks \"which day, what time?\". In the south, Sankranti and Pongal are the biggest new-beginning festivals.","risk":"LOW. Avoid exact dates in VO (sources differ by a day)","hin":[["0–4 s",["Joint family dinner on the floor, wall calendar with a date circled in red.","AI prompt: \"North Indian joint family eating dinner together on the floor, wall calendar with a date circled in red, warm light, realistic, vertical 9:16\""],"चाचा: खरमास ख़त्म होते ही गृह-प्रवेश करेंगे! चाची: पर दिन और समय कौन देखेगा?","खरमास ख़त्म → शुभ काम शुरू 🪔"],["4–8 s","Daughter (~24) holds up her phone: Ekam home with the Panchang card (tithi, nakshatra, sunrise).","मकर संक्रांति के बाद शुभ काम फिर से शुरू।","मकर संक्रांति 🪁"],["8–15 s","Screen recording: \"View full panchang\" → back → Personal Horoscope auspicious time.","तिथि, नक्षत्र, पंचांग और रोज़ का शुभ समय — Ekam में, एक टैप पर।","पंचांग + शुभ समय, एक टैप पर"],["15–20 s","Family looks at the phone together, plate of til-gud laddoo. End card.","इस संक्रांति, नई शुरुआत Ekam के साथ।","Ekam — अभी इंस्टॉल करें"]],"cut":"0–3 s \"खरमास ख़त्म, शुभ काम कब?\" → 3–9 s panchang + auspicious time → 9–12 s end card.","extra":["**AS2 overlays (Hindi voice stays):** Gujarat: \"ઉત્તરાયણ પછી શુભ કામ ક્યારે? જુઓ Ekam પર 🪁\" · Maharashtra: \"तिळगूळ घ्या, गोड गोड बोला! शुभ वेळ पहा Ekam वर\".","**AS1 Haryana option (13 Jan only):** \"लोहड़ी की लख-लख बधाइयाँ 🔥 — अब शुभ समय Ekam पर\"."],"telNote":"Different story: Sankranti. Muggulu at the gate, gobbemmalu, family arriving home by bus with bags; grandmother asks the question.","tel":[["0–4 s","బామ్మ: పండగ అయ్యాక కొత్త పనులు మొదలుపెడదాం... మంచి రోజు ఎవరు చూస్తారు?","సంక్రాంతి వచ్చేసింది 🪁"],["4–8 s","సంక్రాంతి — కొత్త ప్రారంభాల పండగ.","కొత్త ప్రారంభం ✨"],["8–15 s","తిథి, నక్షత్రం, పంచాంగం, రోజూ శుభ సమయం — Ekam లో, ఒక్క టాప్‌తో.","పంచాంగం + శుభ సమయం"],["15–20 s","ఈ సంక్రాంతికి, Ekam తో మొదలుపెట్టండి.","Ekam — ఇప్పుడే ఇన్‌స్టాల్ చేయండి"]]},{"title":"V05 · \"फ़ैमिली ग्रुप वाला राशिफल\" (the family-group forward)","len":"18 s (+ 12 s cut)","camps":"AS1, AS3, AS4 (launch); AS2 (refresh)","who":"30 to 60, women and men who are in big family chat groups","insight":"Every morning someone in the family group forwards one rashifal image for everyone. Ekam gives each person their own, and the share button brings new installs for free.","risk":"LOW (use a generic chat screen, not WhatsApp's logo or exact design)","hin":[["0–4 s",["6 AM, phone buzzing on a bedside table. Generic family chat \"शर्मा परिवार 🙏\": Chacha ji forwards a \"आज का राशिफल\" image with \"सभी को सुप्रभात\".","AI prompt (room only; the chat screen is a designed graphic): \"Smartphone buzzing on a wooden bedside table in an Indian bedroom, early morning blue light, vertical 9:16\""],"हर सुबह फ़ैमिली ग्रुप में वही राशिफल... सबके लिए एक जैसा।","सुप्रभात 🙏 आज का राशिफल (सबके लिए एक)"],["4–8 s","Daughter-in-law (~30) with tea, smiles and shakes her head, opens Ekam.","अपना राशिफल चाहिए? Ekam खोलिए।","अपना वाला राशिफल 👉 Ekam"],["8–14 s","Screen recording: Personal Horoscope → Rashi Phal → taps the green share button at the top right.","आपके जन्म-नक्षत्र से आपका दिन — और पसंद आए तो एक टैप में शेयर।","एक टैप में शेयर ↗"],["14–18 s","Chat: she sends the Ekam reading to Chacha ji; he replies \"👍 ये तो बढ़िया है!\". End card.","Ekam डाउनलोड करें। अपना भी देखिए, अपनों को भी भेजिए।","Ekam — अभी इंस्टॉल करें"]],"cut":"0–3 s family-group forward → 3–9 s own reading + share → 9–12 s end card.","telNote":"Group name \"మా కుటుంబం 🙏\"; mavayya (uncle) forwards the image.","tel":[["0–4 s","ప్రతి ఉదయం ఫ్యామిలీ గ్రూప్‌లో అదే రాశి ఫలం... అందరికీ ఒకేలా.","శుభోదయం 🙏 ఈ రోజు రాశి ఫలం (అందరికీ ఒకటే)"],["4–8 s","మీ సొంత రాశి ఫలం కావాలా? Ekam ఓపెన్ చేయండి.","మీ సొంత రాశి ఫలం 👉 Ekam"],["8–14 s","మీ జన్మ నక్షత్రం నుంచి మీ రోజు — నచ్చితే ఒక్క టాప్‌లో షేర్.","ఒక్క టాప్‌లో షేర్ ↗"],["14–18 s","Ekam డౌన్‌లోడ్ చేయండి. మీరూ చూడండి, మీ వాళ్లకూ పంపండి.","Ekam — ఇప్పుడే ఇన్‌స్టాల్ చేయండి"]]},{"title":"V06 · \"कल का दिन, आज प्लान\" (plan tomorrow tonight)","len":"16 s (+ 12 s cut)","camps":"AS2 (launch: traders in Gujarat/Maharashtra); AS1, AS3, AS4 (refresh)","who":"31 to 55, shop owners and small-business people","insight":"Traders decide at night when to order stock, meet a supplier or start something. Ekam's Tomorrow tab shows the next day's reading and auspicious time in advance.","risk":"LOW to MED (business setting). Never show or say profit","hin":[["0–3 s",["Night, small cloth shop with the shutter half down. Owner (~45) at the counter with a ledger, thinking.","AI prompt: \"Indian shopkeeper in his 40s at a small textile shop counter at night, ledger book and calculator, tube light, half-closed shutter, realistic, vertical 9:16\""],"कल नया माल मँगवाऊँ... या परसों?","कल या परसों? 🤔"],["3–10 s","Screen recording: Ekam Rashi Phal → taps \"Tomorrow\" → auspicious time and day timeline for tomorrow.","Ekam में कल का राशिफल और कल का शुभ समय — आज रात ही देख लीजिए।","कल का शुभ समय, आज ही"],["10–16 s","He writes the time in his ledger, pulls the shutter down, smiles. End card.","कल की तैयारी, आज से। Ekam डाउनलोड करें।","Ekam — अभी इंस्टॉल करें"]],"cut":"0–3 s \"कल या परसों?\" → 3–9 s Tomorrow tab → 9–12 s end card.","extra":["**AS2 overlays:** Gujarati: \"કાલનો શુભ સમય, આજે જ જુઓ — Ekam\" · Marathi: \"उद्याची शुभ वेळ, आजच पहा — Ekam\"."],"telNote":"Visual: kirana/cloth shop in Vijayawada or Warangal style street.","tel":[["0–3 s","రేపు కొత్త సరుకు తెప్పించాలా... ఎల్లుండా?","రేపా, ఎల్లుండా? 🤔"],["3–10 s","Ekam లో రేపటి రాశి ఫలం, రేపటి శుభ సమయం — ఈ రాత్రే చూసుకోండి.","రేపటి శుభ సమయం, ఈ రోజే"],["10–16 s","రేపటి ప్లాన్, ఈ రోజే. Ekam డౌన్‌లోడ్ చేయండి.","Ekam — ఇప్పుడే ఇన్‌స్టాల్ చేయండి"]]},{"title":"V07 · \"चार नंबर, पूरा दिन\" (the day in 4 numbers)","len":"12 s (short by design)","camps":"AS2, AS3, AS4 (launch); AS1 (refresh)","who":"21 to 40, fast scrollers on Reels","insight":"Four score rings are readable in one second. A pure product demo: no story, fast cuts.","risk":"MED (naming money and health next to astrology may draw review). Safer VO below","hin":[["0–2 s","Black screen; the four rings animate in from the app (70, 85, 80, 85) with whoosh sounds.","आज का दिन — चार नंबरों में।","आज का दिन = 4 नंबर"],["2–8 s","Screen recording: close-ups of each ring with its label (Love, Career, Money, Health), then Moon today and the auspicious time.","प्यार, करियर, पैसा, सेहत — रोज़ सुबह, आपके जन्म-नक्षत्र से।","रोज़ सुबह नए स्कोर"],["8–12 s","End card.","Ekam पर अपना स्कोर देखिए। अभी डाउनलोड करें।","Ekam — अभी इंस्टॉल करें"]],"safe":"2–8 s VO: \"रोज़ सुबह नए स्कोर, आपके जन्म-नक्षत्र से — Ekam पर।\" (the labels stay visible on screen; the voice does not name money or health).","tel":[["0–2 s","ఈ రోజు — నాలుగు నంబర్లలో.","ఈ రోజు = 4 నంబర్లు"],["2–8 s","ప్రేమ, కెరీర్, డబ్బు, ఆరోగ్యం — ప్రతి ఉదయం, మీ జన్మ నక్షత్రం నుంచి. (Safer: ప్రతి ఉదయం కొత్త స్కోర్లు, మీ జన్మ నక్షత్రం నుంచి.)","ప్రతి ఉదయం కొత్త స్కోర్లు"],["8–12 s","Ekam లో మీ స్కోర్ చూడండి. ఇప్పుడే డౌన్‌లోడ్ చేయండి.","Ekam — ఇప్పుడే ఇన్‌స్టాల్ చేయండి"]]},{"title":"V08 · \"जिस दिन सब उल्टा हो\" (the day everything goes wrong)","len":"20 s (+ 12 s cut)","camps":"AS1 (launch); AS2, AS3, AS4 (refresh)","who":"21 to 45, office-goers and students","insight":"The strongest pain-point hook: a relatable bad day, shown with light humour on a character (not the viewer). Ekam shows the auspicious time and the \"go gently\" time.","risk":"MED (implies the app helps avoid bad days). Do not claim Ekam prevents problems","hin":[["0–5 s",["Fast comic montage, about 1 s each: he misses the bus; chai spills on his white shirt; phone shows 1% battery; scooter will not start. Comic sound effects.","AI prompt: \"Young Indian office worker running after a city bus that is leaving, comic expression, morning street, realistic, vertical 9:16\" (one prompt per mishap)"],"कुछ दिन ऐसे होते हैं... सब उल्टा!","आज का दिन... 😩"],["5–8 s","He slumps on a bench; a friend sits beside him and holds up a phone.","दोस्त: सुबह Ekam देख लेता तो पता होता — आज कौन-सा समय संभल के चलना है।","पहले पता होता तो? 🤷"],["8–15 s","Screen recording: Personal Horoscope card, \"Auspicious time today\" and \"Go gently 3:00 – 4:23 PM\"; then \"Your day ahead\".","Ekam रोज़ बताता है — शुभ समय कौन-सा है, और कब धीरे चलना है।","शुभ समय ✨ • धीरे चलें 🌙"],["15–20 s","Next morning: same man calmly checks Ekam with his chai and smiles. End card.","दिन की शुरुआत Ekam के साथ। अभी डाउनलोड करें।","Ekam — अभी इंस्टॉल करें"]],"cut":"0–4 s montage → 4–9 s \"Go gently\" card → 9–12 s end card.","safe":"Friend's line: \"सुबह दिन का हाल देख लिया कर — Ekam पर।\" (no suggestion that the bad day could have been avoided).","tel":[["0–5 s","కొన్ని రోజులు అంతే... అన్నీ రివర్స్!","ఈ రోజు... 😩"],["5–8 s","స్నేహితుడు: పొద్దున్నే Ekam చూసి ఉంటే తెలిసేది — ఈ రోజు ఏ సమయంలో జాగ్రత్తగా ఉండాలో. (Safer: పొద్దున్నే రోజు ఎలా ఉందో Ekam లో చూడు.)","ముందే తెలిస్తే? 🤷"],["8–15 s","Ekam రోజూ చెబుతుంది — శుభ సమయం ఏది, ఎప్పుడు నెమ్మదిగా వెళ్ళాలి.","శుభ సమయం ✨ • నెమ్మదిగా 🌙"],["15–20 s","రోజు మొదలు Ekam తో. ఇప్పుడే డౌన్‌లోడ్ చేయండి.","Ekam — ఇప్పుడే ఇన్‌స్టాల్ చేయండి"]]},{"title":"V09 · \"नाम वाला सुप्रभात\" (good morning with your name)","len":"20 s (+ 12 s cut)","camps":"Campaign 2 Greetings · GR1 Ad 1 (live 1 Jan)","who":"45 to 65+","insight":"Family groups get the same forwarded image every day. Ekam gives a fresh God-of-the-day greeting with your name.","risk":"LOW","hin":[["0–3 s",["6:45 AM. A woman (~48, cotton saree and shawl) on the sofa with tea scrolls a family chat (generic design, not WhatsApp's): the same forwarded flower \"Good Morning\" image three times, one stamped with a made-up stranger's name.","AI prompt: \"Indian woman in her late 40s in a cotton saree and shawl sitting on a sofa with a cup of tea, looking at her smartphone with a bored expression, winter morning light, North Indian living room, realistic, vertical 9:16\" (the chat screen is a designed graphic)"],"रोज़ वही फ़ॉरवर्ड वाला गुड मॉर्निंग... और उस पर किसी और का नाम!","रोज़ वही फ़ॉरवर्ड? 😴","chat-old"],["3–7 s","Screen recording: Ekam home → taps the Greetings tile → today's greeting: Lord Shiva at sunrise, \"सुप्रभात · ॐ नमः शिवाय\".","Ekam में हर सुबह नया सुप्रभात — आज के भगवान के साथ।","हर सुबह नया सुप्रभात 🌅","app-greet"],["7–12 s","Screen recording: she types her name \"सुनीता शर्मा\"; the name appears on the greeting with a soft glow.","अपना नाम जोड़िए — बस एक टैप।","आपके नाम के साथ ✍️","app-name"],["12–17 s","She taps Share; the image lands in the family chat; replies pop in: \"जय भोलेनाथ 🙏\", \"भाभी, ये कहाँ से बनाया?\". She smiles.","सीधे WhatsApp पर भेजिए। सब पूछेंगे — कहाँ से बनाया?","एक टैप में शेयर ↗","chat-greet"],["17–20 s","End card: Ekam logo, phone showing the greeting with her name, Google Play badge.","Ekam डाउनलोड करें — रोज़ का सुप्रभात, आपके नाम से।","Ekam — अभी इंस्टॉल करें"]],"cut":"0–3 s forwarded-image hook → 3–9 s Greetings tile + name added → 9–12 s end card.","extra":["Say \"आज के भगवान\", never a weekday. Generic chat screen, made-up names."]},{"title":"V10 · \"हर मौक़ा, हर त्योहार\" (every moment, every festival)","len":"22 s (+ 12 s cut)","camps":"Campaign 2 Greetings · GR1 Ad 2 (live 1 Jan)","who":"30 to 60","insight":"People search Google for a greeting image every time. Ekam has every moment and festival ready, with your name.","risk":"LOW","hin":[["0–3 s",["10 PM. A man (~52, sweater, reading glasses) in bed types \"शुभ रात्रि images\" into a search bar; blurry, watermarked results.","AI prompt: \"Indian man in his early 50s wearing a sweater and reading glasses, sitting in bed at night looking at his phone with a puzzled face, warm bedside lamp light, realistic, vertical 9:16\""],"हर बार 'शुभ रात्रि' की फ़ोटो ढूँढते रहते हो?","हर बार Google पर ढूँढना? 🔍"],["3–8 s","Screen recording in the Ekam Greetings section: Suprabhat card (sunrise, Surya Dev) → Shubh Dopahar card → Shubh Ratri card (moon and diya).","Ekam में सुबह, दोपहर, रात — हर वक़्त की बधाई तैयार।","सुप्रभात ☀️ शुभ दोपहर 🌤 शुभ रात्रि 🌙","app-greet3"],["8–13 s","Festival cards swipe by: New Year, Lohri bonfire, Makar Sankranti kites with til-gud, Republic Day tiranga.","नया साल, लोहड़ी, मकर संक्रांति, गणतंत्र दिवस — हर त्योहार की बधाई।","हर त्योहार की बधाई 🪁🔥🪔","app-fest"],["13–18 s","God-of-the-day cards slide by (Shiva, Hanuman, Ganesha, Vishnu, Lakshmi); he adds his name \"रमेश वर्मा\".","रोज़ के भगवान के दर्शन — आपके नाम के साथ।","रोज़ के भगवान 🙏 + आपका नाम","app-week"],["18–22 s","He sends it to his family group; his wife beside him smiles. End card: Ekam logo, Google Play badge.","Ekam डाउनलोड करें — हर दिन की बधाई, एक टैप में।","Ekam — अभी इंस्टॉल करें"]],"cut":"0–3 s search hook → 3–9 s morning, afternoon, night + festival cards → 9–12 s end card.","extra":["January festivals only, no dates. Confirm afternoon, night and festival greetings exist in the app."]}];
+const USED={V01:'All 4 ad sets · Ad 1 (live 1 Jan)',V02:'AS1, AS3, AS4 · Ad 2 (live 1 Jan) · spare for AS2',V03:'Spare video for AS1, AS2, AS3',V04:'AS1, AS2, AS3 · Ad 3, festival (8 to 20 Jan)',V05:'Spare video for AS1, AS3',V06:'AS2 · Ad 2 (live 1 Jan)',V07:'Spare video for AS2, AS3',V08:'Spare video for AS1',V09:'Campaign 2 Greetings · GR1 Ad 1 (live 1 Jan)',V10:'Campaign 2 Greetings · GR1 Ad 2 (live 1 Jan)'};
+CONCEPTS.forEach(c=>{ c.camps = USED[c.title.slice(0,3)] || c.camps; });
+
+const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const $ = id => document.getElementById(id);
+
+/* ---------- NAV ---------- */
+const TABS = [['overview','Overview'],['campaigns','Campaign setup'],['videos','Video scripts'],['weeks','Week plan']];
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  if(id!=='videos') stop();
+  window.scrollTo({top:0});
+}
+$('nav').innerHTML = TABS.map(([id,l])=>`<button data-id="${id}">${l}</button>`).join('');
+$('nav').onclick = e => { const b=e.target.closest('button'); if(b) go(b.dataset.id); };
+
+/* ---------- CALCULATOR ---------- */
+function calc(){
+  const cpc=+$('cpc').value, ir=+$('ir').value, bd=+$('bd').value;
+  const cpi=cpc/(ir/100), ins=Math.round(bd/cpi);
+  $('cpcV').textContent='₹'+cpc.toFixed(2); $('irV').textContent=ir+'%'; $('bdV').textContent='₹'+bd.toLocaleString('en-IN');
+  $('cpiO').textContent='₹'+cpi.toFixed(1);
+  $('insO').innerHTML=ins.toLocaleString('en-IN')+(ins>=10000?' <span class="ok">✓</span>':'');
+  $('insO').className='big '+(ins>=10000?'ok':ins>=7500?'meh':'bad');
+}
+
+
+/* ---------- VIDEOS ---------- */
+const LANGS=[['hin','हिंदी'],['tel','తెలుగు'],['tam','தமிழ்']];
+let cur=0, lang='hin', idx=0, playing=false, timer=null, startT=0, raf=null;
+const riskOf = r => /HIGH/.test(r)?'HIGH':/MED/.test(r)?'MED':'LOW';
+const dur = t => { const m=String(t).match(/(\d+)\s*[–-]\s*(\d+)/); return m? (m[2]-m[1]) : 3; };
+$('vlist').innerHTML = CONCEPTS.map((c,i)=>{const [id,...rest]=c.title.split(' · ');return `<button class="vitem" data-i="${i}"><div class="t">${esc(id)} · ${esc(rest.join(' · '))}</div><div class="m"><span class="risk ${riskOf(c.risk)}">${riskOf(c.risk)}</span>${esc(c.len)}</div></button>`}).join('');
+$('vlist').onclick=e=>{const b=e.target.closest('.vitem'); if(b){cur=+b.dataset.i; idx=0; stop(); renderVideo();}};
+$('langs').innerHTML = LANGS.map(([k,l])=>`<button data-k="${k}">${l}</button>`).join('');
+$('langs').onclick=e=>{const b=e.target.closest('button'); if(b){lang=b.dataset.k; renderVideo();}};
+function openVideo(v,lk){cur=CONCEPTS.findIndex(c=>c.title.startsWith(v)); lang=lk; idx=0; stop(); go('videos'); renderVideo();}
+
+function rows(){ const c=CONCEPTS[cur];
+  return c.hin.map((h,i)=>{ const L = lang==='hin'? null : c[lang][i];
+    const vis = Array.isArray(h[1])? h[1] : [h[1]];
+    return { time:h[0], visual:vis[0], ai:(vis[1]||'').replace(/^AI prompt[^:]*:\s*/,''), mock: h[4]||'', vo: L? L[1]: h[2], ost: L? L[2]: h[3], voEn: lang==='tam'&&c.tamEn? c.tamEn[i][0]:'', ostEn: lang==='tam'&&c.tamEn? c.tamEn[i][1]:'' }; }); }
+
+const GMOCK={
+ 'app-greet': o=>`<div class="scene dark">${o('12%')}<div class="gcard" style="margin-top:90px"><div class="gg">🔱🌅</div><div class="gt">सुप्रभात</div><div class="gs">ॐ नमः शिवाय 🙏</div><div class="wm">ekam</div></div></div>`,
+ 'app-name': o=>`<div class="scene dark">${o('8%')}<div class="gcard" style="margin-top:70px"><div class="gg">🔱🌅</div><div class="gt">सुप्रभात</div><div class="gs">ॐ नमः शिवाय 🙏</div><div class="gn">— सुनीता शर्मा</div><div class="wm">ekam</div></div><div class="gname">✍️ सुनीता शर्मा<span style="float:right;color:var(--saffron-d);font-weight:700">Add</span></div></div>`,
+ 'chat-old': o=>`<div class="scene chat">${o('8%')}<div style="margin-top:110px;width:100%"><div class="bubble"><b>Mama ji</b><br>🌸 Good Morning 🌸<br><small>Forwarded</small></div><div class="bubble"><b>Bua ji</b><br>🌸 Good Morning 🌸<br><small>~ Pappu Photo Studio</small></div><div class="bubble"><b>Chacha ji</b><br>🌸 Good Morning 🌸<br><small>Forwarded many times</small></div></div></div>`,
+ 'chat-greet': o=>`<div class="scene chat">${o('8%')}<div style="margin-top:110px;width:100%"><div class="bubble" style="margin-left:auto;background:#dcf8c6;max-width:170px"><div class="gcard" style="padding:8px"><div class="gg" style="font-size:26px">🔱🌅</div><div style="font-weight:700">सुप्रभात</div><div class="gn" style="font-size:11px">— सुनीता शर्मा</div></div></div><div class="bubble"><b>Didi</b><br>जय भोलेनाथ 🙏</div><div class="bubble"><b>Ritu</b><br>भाभी, ये कहाँ से बनाया? 😍</div></div></div>`,
+ 'app-greet3': o=>`<div class="scene dark">${o('12%')}<div class="grow" style="margin-top:120px"><div class="mini3" style="background:linear-gradient(#ffb347,#f0782a)"><b>☀️</b>सुप्रभात</div><div class="mini3" style="background:linear-gradient(#7fc8f8,#3a8fd0)"><b>🌤</b>शुभ दोपहर</div><div class="mini3" style="background:linear-gradient(#3b2366,#16123a)"><b>🌙</b>शुभ रात्रि</div></div></div>`,
+ 'app-fest': o=>`<div class="scene dark">${o('12%')}<div class="grow" style="margin-top:120px;grid-template-columns:repeat(2,1fr)"><div class="mini3" style="background:#7B4FB0"><b>🎉</b>नववर्ष</div><div class="mini3" style="background:#C0392B"><b>🔥</b>लोहड़ी</div><div class="mini3" style="background:#E8711A"><b>🪁</b>मकर संक्रांति</div><div class="mini3" style="background:#1F8A70"><b>🪔</b>गणतंत्र दिवस</div></div></div>`,
+ 'app-week': o=>`<div class="scene dark">${o('10%')}<div class="grow" style="margin-top:110px"><div class="mini3" style="background:#4a5fa8"><b>🔱</b>सोम · शिव</div><div class="mini3" style="background:#d2542b"><b>🚩</b>मंगल · हनुमान</div><div class="mini3" style="background:#2f9a5b"><b>🐘</b>बुध · गणेश</div><div class="mini3" style="background:#c9a227"><b>🐚</b>गुरु · विष्णु</div><div class="mini3" style="background:#c2417a"><b>🪷</b>शुक्र · लक्ष्मी</div><div class="mini3" style="background:#555"><b>✍️</b>रमेश वर्मा</div></div></div>`,
+};
+function mockFor(r){
+  if(r.mock && GMOCK[r.mock]) return GMOCK[r.mock](t=>`<div class="ost" style="top:${t}">${esc(r.ost)}</div>`);
+  const v=r.visual.toLowerCase(); const ost=`<div class="ost">${esc(r.ost)}</div>`;
+  if(v.includes('end card')) return `<div class="scene endc"><div class="lg">ekam</div><div style="font-weight:600;margin-top:6px">${esc(r.ost)}</div><div class="gp">▶ Get it on Google Play</div></div>`;
+  if(v.includes('ring')||v.includes('score')) return `<div class="scene dark">${ost.replace('top:30%','top:14%')}<div class="rings">${[['Love',70,'#f07aa0'],['Career',85,'#5fd0c0'],['Money',80,'#f3c25c'],['Health',85,'#f07070']].map(([l,n,c])=>`<div><div class="ring" style="--v:${n};--rc:${c}"><span>${n}</span></div><div class="rl">${l}</div></div>`).join('')}</div></div>`;
+  if(v.includes('listen to your day')||v.includes('audio')) return `<div class="scene dark">${ost}<div class="audio"><div class="pl">▶</div><div><b>Listen to your day</b><br><small style="color:#5a4a3a">4 min · Full reading</small></div></div></div>`;
+  if(v.includes('tomorrow')) return `<div class="scene dark"><div class="tabs3"><span>Yesterday</span><span>Today</span><span class="on">Tomorrow</span></div>${ost}<div class="mock hc" style="margin-top:150px"><div class="row">✦ Auspicious time tomorrow</div><div class="h">12:51 PM – 1:46 PM</div></div></div>`;
+  if(v.includes('panchang')) return `<div class="scene dark">${ost.replace('top:30%','top:12%')}<div class="mock panch"><div style="opacity:.8;font-size:10px;letter-spacing:1px">MAGHA MAAS</div><div class="h" style="font-size:17px;font-weight:700">Shukla Pratipada</div><div class="row" style="opacity:.85">Nakshatra · sunrise 7:14 AM</div><div class="btn" style="background:rgba(255,255,255,.18)">View full panchang ›</div></div></div>`;
+  if(v.includes('chat')) return `<div class="scene chat">${ost.replace('top:30%','top:10%')}<div style="margin-top:120px"><div class="bubble"><b>Chacha ji</b><br>🖼️ आज का राशिफल · सभी को सुप्रभात 🙏</div><div class="bubble" style="margin-left:auto;background:#dcf8c6">✨ My Ekam reading · shubh samay 12:14–1:09</div></div></div>`;
+  if(v.includes('screen recording')||v.includes('ekam home')||v.includes('horoscope')||v.includes('phone slides')||v.includes('opens ekam')) return `<div class="scene dark">${ost.replace('top:30%','top:12%')}<div class="mock hc"><div class="h">📅 Your Personal Horoscope</div><div class="row">✦ Auspicious time today: <b>12:14 PM – 1:09 PM</b></div><div class="row">◐ Go gently: <b>3:00 PM – 4:23 PM</b></div><div class="btn">See how your day will go ›</div></div></div>`;
+  const em = v.includes('newspaper')?'📰':v.includes('mother')||v.includes('doorway')?'🙏':v.includes('grandfather')||v.includes('glasses')?'👓':v.includes('shop')?'🏪':v.includes('bus')||v.includes('montage')?'🚌☕🔋':v.includes('pongal')?'🍚🌾':v.includes('dinner')||v.includes('family')?'👨‍👩‍👧‍👦':v.includes('bench')||v.includes('friend')?'🧑‍🤝‍🧑':v.includes('motion graphic')?'👥👥👥':v.includes('walk')?'🚶':'🎬';
+  return `<div class="scene ai"><div class="emoji">${em}</div><div class="desc">${esc(r.visual)}</div>${ost.replace('top:30%','top:auto;bottom:44px')}</div>`;
+}
+function renderScene(){
+  const R=rows(); const r=R[idx];
+  $('screen').innerHTML = `<div class="bar">${R.map((_,i)=>`<span><i style="width:${i<idx?100:0}%"></i></span>`).join('')}</div>${mockFor(r)}<div class="tag">${(r.mock? r.mock.startsWith('app') : /screen recording|end card|ring|score|listen|tomorrow|panchang|horoscope|ekam home/i.test(r.visual))?'APP SCREEN':'AI SCENE'}</div><div class="time">${esc(r.time)}</div>`;
+  $('vo').innerHTML = `<b>🎙 Voiceover</b>${esc(r.vo)}${r.voEn?`<div class="en">English: ${esc(r.voEn)}</div>`:''}`;
+  document.querySelectorAll('.sc').forEach((s,i)=>s.classList.toggle('on',i===idx));
+}
+function renderVideo(){
+  const c=CONCEPTS[cur];
+  if(lang!=='hin' && !c[lang]) lang='hin';
+  document.querySelectorAll('#langs button').forEach(b=>b.style.display=(b.dataset.k==='hin'||c[b.dataset.k])?'':'none');
+  document.querySelectorAll('.vitem').forEach((b,i)=>b.classList.toggle('on',i===cur));
+  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.k===lang));
+  const R=rows(); if(idx>=R.length) idx=0;
+  const note = lang==='tel'? c.telNote : lang==='tam'? c.tamNote : '';
+  $('vinfo').innerHTML = `<div class="card">
+   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="risk ${riskOf(c.risk)}">${riskOf(c.risk)}</span><b>${esc(c.title)}</b></div>
+   <div class="kv"><b>Length</b><div>${esc(c.len)}</div><b>Used in</b><div>${esc(c.camps)}</div>${note?`<b>Setting</b><div>${md(note)}</div>`:''}</div>
+   ${(()=>{ const ex=(c.extra||[]).filter(x=>!(lang!=='hin'&&x.startsWith('*Show'))); return (c.cut||c.safe||ex.length)?`<details class="gvis"><summary>More notes</summary>${c.cut?`<p><b>12 s cut:</b> ${md(c.cut)}</p>`:''}${c.safe?`<p><b>Safer line:</b> ${md(c.safe)}</p>`:''}${ex.map(x=>`<p>${md(x)}</p>`).join('')}</details>`:''; })()}</div>
+   <div class="scenes">${R.map((r,i)=>`<div class="sc" data-i="${i}"><div class="tt">${esc(r.time)}</div><div>${esc(r.vo)}</div>${r.voEn?`<div class="en">English: ${esc(r.voEn)}</div>`:''}<div style="font-size:13px;margin-top:4px">📝 ${esc(r.ost)}</div>${r.ostEn?`<div class="en">English: ${esc(r.ostEn)}</div>`:''}<div class="ai">🎬 ${lang!=='hin'?'<b>Hindi-version visual; adapt it to the local setting above.</b> ':''}${esc(r.visual)}${r.ai?'<br>AI prompt: '+esc(r.ai):''}</div></div>`).join('')}</div>`;
+  document.querySelectorAll('.sc').forEach(s=>s.onclick=()=>{idx=+s.dataset.i; stop(); renderScene();});
+  renderScene();
+}
+function tick(){
+  const R=rows(); const ms=dur(R[idx].time)*1000; const p=Math.min(1,(performance.now()-startT)/ms);
+  const bar=document.querySelectorAll('.bar i')[idx]; if(bar) bar.style.width=(p*100)+'%';
+  if(p>=1){ if(idx<R.length-1){idx++; renderScene(); startT=performance.now();} else {stop(); return;} }
+  raf=requestAnimationFrame(tick);
+}
+function play(){ playing=true; $('pp').textContent='❚❚ Pause'; startT=performance.now(); raf=requestAnimationFrame(tick); }
+function stop(){ playing=false; if($('pp')) $('pp').textContent='▶ Play'; cancelAnimationFrame(raf); }
+$('pp').onclick=()=>{ if(playing) stop(); else { if(idx===rows().length-1) {idx=0; renderScene();} play(); } };
+$('prev').onclick=()=>{stop(); idx=Math.max(0,idx-1); renderScene();};
+$('next').onclick=()=>{stop(); idx=Math.min(rows().length-1,idx+1); renderScene();};
+renderVideo();
+
+/* ---------- CAMPAIGN SETUP ---------- */
+const COPY={
+ hin:{p:['अख़बार का राशिफल करोड़ों लोगों के लिए एक जैसा होता है। Ekam आपका राशिफल आपके जन्म-नक्षत्र से बनाता है — आज का शुभ समय, दिन के 4 स्कोर और 4 मिनट की ऑडियो रीडिंग। 🙏','रोज़ सुबह — आज का शुभ समय, पंचांग और आपका राशिफल, एक ही ऐप में। डाउनलोड मुफ़्त। प्रीमियम ₹2 से शुरू।'],h:['आपका अपना राशिफल','आज का शुभ समय देखें']},
+ tel:{p:['పేపర్‌లో రాశి ఫలాలు కోట్ల మందికి ఒకేలా ఉంటాయి. Ekam మీ జన్మ నక్షత్రం ఆధారంగా మీ రాశి ఫలం చెబుతుంది — ఈ రోజు శుభ సమయం, 4 స్కోర్లు, 4 నిమిషాల ఆడియో. 🙏','ప్రతి ఉదయం — శుభ సమయం, పంచాంగం, మీ రాశి ఫలం, ఒకే యాప్‌లో. డౌన్‌లోడ్ ఉచితం. ప్రీమియం ₹2 తో ప్రారంభం.'],h:['మీ సొంత రాశి ఫలం','ఈ రోజు శుభ సమయం చూడండి']},
+ tam:{p:['பேப்பர் ராசி பலன் கோடிக்கணக்கானவர்களுக்கு ஒரே மாதிரி. Ekam உங்க ஜென்ம நட்சத்திரத்தை வைத்து உங்க ராசி பலனை சொல்லுது — இன்றைய நல்ல நேரம், 4 ஸ்கோர், 4 நிமிட ஆடியோ. 🙏','தினமும் காலையில — நல்ல நேரம், பஞ்சாங்கம், உங்க ராசி பலன், ஒரே ஆப்ல. டவுன்லோட் இலவசம். பிரீமியம் ₹2-ல தொடங்குது.'],h:['உங்க சொந்த ராசி பலன்','இன்றைய நல்ல நேரம் பாருங்க'],pe:['The newspaper rasi palan is the same for crores of people. Ekam tells your rasi palan from your birth star — today\'s good time, 4 scores, 4-minute audio. 🙏','Every morning — good time, panchangam and your rasi palan, in one app. Free to download. Premium starts at ₹2.'],he:['Your own rasi palan','See today\'s good time']},
+};
+const ADSETS=[
+ {c:'#E8711A',id:'AS1',t:'Hindi North',lk:'hin',lang:'Hindi',name:'AS1_HIN-North_UP-BR-MP-RJ-HR-CG_21-65+_All_Android_Broad',states:['Uttar Pradesh','Bihar','Madhya Pradesh','Rajasthan','Haryana','Chhattisgarh'],inst:'4,000',cpi:'≤ ₹6.5',paid:40,
+  ads:[{n:'AS1_Ad1_V01_SameRashi_HIN_20s',v:'V01',copy:0},{n:'AS1_Ad2_V02_ShubhSamay_HIN_18s',v:'V02',copy:1}],
+  fest:'AS1_Ad3_V04_KharmasSankranti_HIN_20s',festEnd:'pause after 20 Jan',spare:['V03','V05','V08']},
+ {c:'#7B4FB0',id:'AS2',t:'West',lk:'hin',lang:'Hindi voice + Marathi / Gujarati text overlays',name:'AS2_West-HIN-MR-GU_MH-GJ_21-65+_All_Android_Broad',states:['Maharashtra','Gujarat'],inst:'2,000',cpi:'≤ ₹8',paid:20,
+  ads:[{n:'AS2_Ad1_V01_SameRashi_HIN_20s',v:'V01',copy:0},{n:'AS2_Ad2_V06_PlanTomorrow_HIN_16s',v:'V06',copy:1}],
+  fest:'AS2_Ad3_V04_UttarayanSankrant_HIN_20s',festEnd:'pause after 20 Jan',spare:['V02','V03','V07']},
+ {c:'#1F8A70',id:'AS3',t:'Telugu',lk:'tel',lang:'Telugu',name:'AS3_TEL_AP-TS_21-65+_All_Android_Broad',states:['Andhra Pradesh','Telangana'],inst:'2,000',cpi:'≤ ₹8',paid:20,
+  ads:[{n:'AS3_Ad1_V01_SameRashi_TEL_20s',v:'V01',copy:0},{n:'AS3_Ad2_V02_ShubhaSamayam_TEL_18s',v:'V02',copy:1}],
+  fest:'AS3_Ad3_V04_Sankranti_TEL_20s',festEnd:'pause after 17 Jan',spare:['V03','V05','V07']},
+ {c:'#C0392B',id:'AS4',t:'Tamil',lk:'tam',lang:'Tamil',name:'AS4_TAM_TN_21-65+_All_Android_Broad',states:['Tamil Nadu'],inst:'2,000',cpi:'≤ ₹8',paid:20,
+  ads:[{n:'AS4_Ad1_V01_SameRashi_TAM_20s',v:'V01',copy:0},{n:'AS4_Ad2_V02_NallaNeram_TAM_18s',v:'V02',copy:1}],
+  fest:null,festEnd:'',spare:[]},
+];
+const qa = t => JSON.stringify(t).replace(/"/g,'&quot;');
+function cp(btn,t){navigator.clipboard?.writeText(t).then(()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1200)});}
+const conceptOf = v => CONCEPTS.find(c=>c.title.startsWith(v));
+function scriptRows(c,lk){ return c.hin.map((h,i)=>{ const L = lk==='hin'? null : c[lk][i]; const vis=Array.isArray(h[1])?h[1]:[h[1]];
+  return {time:h[0], visual:vis[0], ai:(vis[1]||'').replace(/^AI prompt[^:]*:\s*/,''), vo:L?L[1]:h[2], ost:L?L[2]:h[3], voEn:lk==='tam'&&c.tamEn?c.tamEn[i][0]:'', ostEn:lk==='tam'&&c.tamEn?c.tamEn[i][1]:''}; }); }
+let asSel=0;
+$('asTiles').innerHTML=ADSETS.map((a,i)=>`<button class="card camp astile" data-i="${i}" style="--c:${a.c};text-align:left"><div style="font-weight:700;font-size:17px">${a.id} · ${a.t}</div><div class="mut" style="font-size:13px;margin-top:4px">${a.states.join(', ')}</div><div style="margin-top:8px;font-size:13px">₹500 → ₹700 / day · ${a.inst} installs</div><div style="font-size:13px">${a.fest?'2 ads at launch':'2 ads only, all month'}</div></button>`).join('');
+$('asTiles').onclick=e=>{const b=e.target.closest('.astile'); if(b){asSel=+b.dataset.i; drawAdSet();}};
+function scriptBox(v,lk){ const c=conceptOf(v); return `<div class="scr"><div><small>Script</small><b>${esc(c.title)}</b></div><button class="go" onclick="openVideo('${v}','${lk}')">View script ›</button></div>`; }
+function copyBox(p,h,pe,he){ return `<div class="gcopy"><small>Primary text</small><div>${esc(p)} <button class="mini" onclick="cp(this,${qa(p)})">Copy</button></div>${pe?`<div class="en">${esc(pe)}</div>`:''}<small>Headline</small><div>${esc(h)} <button class="mini" onclick="cp(this,${qa(h)})">Copy</button></div>${he?`<div class="en">${esc(he)}</div>`:''}</div>`; }
+function adCard(a,ad,k){
+  const cp2=COPY[a.lk];
+  return `<div class="card adcard" style="border-top:5px solid ${a.c}">
+   <span class="lv">Ad ${k+1}</span>
+   <div class="code"><span>${ad.n}</span><button onclick="cp(this,'${ad.n}')">Copy</button></div>
+   ${scriptBox(ad.v,a.lk)}
+   ${copyBox(cp2.p[ad.copy],cp2.h[ad.copy],cp2.pe&&cp2.pe[ad.copy],cp2.he&&cp2.he[ad.copy])}
+   ${ad.copy===1?'<p class="mut" style="font-size:12px;margin:6px 0 0">Delete the ₹2 line if the offer is not live.</p>':''}
+  </div>`;
+}
+function drawAdSet(){
+  document.querySelectorAll('.astile').forEach((b,i)=>b.classList.toggle('sel',i===asSel));
+  const a=ADSETS[asSel];
+  $('asDetail').innerHTML=`<div class="card camp" style="--c:${a.c};margin-top:16px">
+   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3>${a.id} · ${a.t}</h3><div class="chips"><span class="pill o">₹500 → ₹700 / day</span><span class="pill o">${a.inst} installs · CPI ${a.cpi} · ${a.paid} paid</span></div></div>
+   <div class="lvl"><span class="lv">Ad set name</span><div class="code"><span>${a.name}</span><button onclick="cp(this,'${a.name}')">Copy</button></div>
+   <div class="kv" style="margin-top:8px"><b>States</b><div class="chips">${a.states.map(s=>`<span class="chip">${s}</span>`).join('')}</div><b>Video language</b><div>${a.lang}</div><b>Age · gender</b><div>21 – 65+ · all</div><b>Placements</b><div>FB + IG Feed, Reels, Stories (no Audience Network)</div></div></div>
+   <div class="lvl"><span class="lv">3 · The 2 ads in this ad set (live 1 Jan)</span></div>
+   <div class="grid g2">${a.ads.map((ad,k)=>adCard(a,ad,k)).join('')}</div>
+   ${!a.fest?`<div class="card" style="background:var(--cream);margin-top:12px"><b>AS4 runs only these 2 Tamil ads all month.</b><div style="font-size:13px;margin-top:4px">No festival Ad 3 and no spare videos for Tamil. If the rules pause one ad, the other keeps running alone.</div></div>`:`<div class="grid g2" style="margin-top:12px">
+    <div class="card" style="background:var(--cream)"><b>Added on 8 Jan · Ad 3 (festival)</b><div class="code"><span>${a.fest}</span><button onclick="cp(this,'${a.fest}')">Copy</button></div><small>Same ad copy as Ad 2 · ${a.festEnd}</small> <button class="go" style="margin-top:8px" onclick="openVideo('V04','${a.lk}')">View script ›</button></div>
+    <div class="card" style="background:var(--cream)"><b>Spare videos</b><div class="mut" style="font-size:12px;margin:4px 0 8px">Use one if an ad is paused. Click to view the script.</div><div class="chips">${a.spare.map(v=>`<button class="chip" onclick="openVideo('${v}','${a.lk}')">${v}</button>`).join('')}</div></div>
+   </div>`}</div>`;
+}
+drawAdSet();
+const SET_C=[['Campaign name','EKAM_AppPromo_RashiPhal_Installs_Jan27'],['Objective','App promotion'],['Special ad category','None'],['Budget','Set on each ad set. Advantage campaign budget: OFF'],['Advantage+ app campaign','Off (manual): ad set budgets and placement exclusions'],['Spending limit','₹87,000 for the campaign (safety cap = 4 × ₹700 × 31)'],['A/B test','Off']];
+const SET_A=[['Budget','₹500/day at launch, up to ₹700 (raise ≤ 20% at a time)'],['App','Ekam, Google Play, linked to the Meta SDK'],['Performance goal','Maximise number of app installs'],['Bid strategy','Highest volume. From week 3, test "cost per result goal ₹8" on the best ad set only'],['Schedule','1 Jan 2027 00:00 → 31 Jan 2027 23:59 (ad account in IST)'],['Locations','The ad set\'s states, "living in or recently in"'],['Age','Minimum 21 (hard control), up to 65+'],['Gender','All'],['Languages','Leave empty'],['Detailed targeting','None. Broad, Advantage+ audience on'],['Devices','Android only; Wi-Fi only: off'],['Placements','FB Feed, FB Reels, FB Stories, FB video feeds, IG Feed, IG Reels, IG Stories, IG Explore. OFF: Audience Network, Messenger, right column, search'],['Attribution','7-day click, 1-day view']];
+const SET_D=[['Ads per ad set','2 at launch (Ad 1 + Ad 2), Ad 3 festival from 8 Jan'],['Ad copy','Ad 1: Text 1 + Headline 1 · Ad 2 and Ad 3: Text 2 + Headline 2'],['Format','Single video: 9:16 (1080×1920) + 4:5 (1080×1350) for Feed'],['Call to action','Install Now'],['Identity','Ekam Facebook Page + Instagram account'],['Creative enhancements','Text improvements, translation, music, AI variations: all OFF'],['Ad name pattern','AdSet_AdNo_Video_Concept_Language_Length, e.g. AS1_Ad1_V01_SameRashi_HIN_20s']];
+const setHtml = a => a.map(([k,v])=>`<div>${k}</div><div>${v}</div>`).join('');
+$('setC').innerHTML=setHtml(SET_C); $('setA').innerHTML=setHtml(SET_A); $('setD').innerHTML=setHtml(SET_D);
+
+/* ---------- CAMPAIGN 2: GREETINGS ---------- */
+const GR={"campaign":"EKAM_AppPromo_Greetings_Installs_Jan27","adset":"GR1_HIN-Greetings_UP-BR-MP-RJ-HR-CG-JH-UK-DL-HP_30-65+_All_Android_Broad","states":["Uttar Pradesh","Bihar","Madhya Pradesh","Rajasthan","Haryana","Chhattisgarh","Jharkhand","Uttarakhand","Delhi","Himachal Pradesh"],"newStates":["Jharkhand","Uttarakhand","Delhi","Himachal Pradesh"],"target":"≈ 2,800 installs at CPI ≤ ₹6.5 (estimate)","budget":"₹500 → ₹700 a day, ≈ ₹18,600 for January","why":"Its own campaign and budget, so it never takes money from Rashi Phal.","age":[["30–44","Festival wishes and WhatsApp status","V10"],["45–59","Daily good-morning sender: the main audience","V09"],["60+","Shares after the morning puja; needs big text","V09"]],"locOut":"Left out: Maharashtra, Gujarat, the South and Punjab, where greetings are in other languages.","settings":[["Campaign name","EKAM_AppPromo_Greetings_Installs_Jan27"],["Objective","App promotion · app installs"],["Budget","On the ad set (Advantage campaign budget off) · cap ₹21,700"],["Ad set name","GR1_HIN-Greetings_UP-BR-MP-RJ-HR-CG-JH-UK-DL-HP_30-65+_All_Android_Broad"],["Schedule","1 Jan 00:00 → 31 Jan 23:59 IST · ₹500/day, +20% steps to ₹700"],["Locations","Uttar Pradesh, Bihar, Madhya Pradesh, Rajasthan, Haryana, Chhattisgarh, Jharkhand, Uttarakhand, Delhi, Himachal Pradesh"],["Age · gender","30 – 65+ · all"],["Languages","Empty (video is Hindi)"],["Targeting","Broad, Advantage+ audience"],["Bid · devices","Highest volume · Android only"],["Placements","FB + IG Feed, Reels, Stories, FB video feeds. Off: Audience Network, Messenger"]],"copy":{"p":["रोज़ सुबह नया सुप्रभात — आज के भगवान के साथ, आपके नाम से। 🙏 एक टैप में परिवार और दोस्तों को भेजिए। Ekam डाउनलोड मुफ़्त।","सुप्रभात, शुभ दोपहर, शुभ रात्रि और हर त्योहार की बधाई — आपके नाम के साथ, एक ही ऐप में। साथ में रोज़ का राशिफल और पंचांग भी। 🌅🙏"],"pe":["A new good morning every morning — with the God of the day, in your name. 🙏 Send it to family and friends in one tap. Ekam is free to download.","Good morning, good afternoon, good night and a wish for every festival — with your name, in one app. Plus your daily rashifal and panchang. 🌅🙏"],"h":["आपके नाम वाला सुप्रभात","हर मौक़े की बधाई, आपके नाम से"],"he":["The good morning with your name","A wish for every moment, in your name"]},"ads":[{"n":"GR1_Ad1_V09_NaamSuprabhat_HIN_20s","v":"V09","copy":0},{"n":"GR1_Ad2_V10_HarMaukaTyohar_HIN_22s","v":"V10","copy":1}],"rules":[["Budget","Raise from ₹500 only after 3 days at CPI ≤ ₹6.5"],["Ad loses","Pause it; the other ad runs alone. Week 4: new hook on the winner"],["Overlap","If AS1 CPI rises 20%+ in week 1, drop UP from GR1 for a week"],["Track","SDK events greeting_opened and greeting_shared"],["After a share","Show \"आज का राशिफल भी देखें\"; shared images carry the Ekam logo + Play link"]]};
+function grAd(ad,k){
+  return `<div class="card adcard" style="border-top:5px solid #1F8A70">
+   <span class="lv">Ad ${k+1}</span>
+   <div class="code"><span>${ad.n}</span><button onclick="cp(this,'${ad.n}')">Copy</button></div>
+   ${scriptBox(ad.v,'hin')}
+   ${copyBox(GR.copy.p[ad.copy],GR.copy.h[ad.copy])}
+  </div>`;
+}
+function drawGreetings(){
+  const nw=s=>GR.newStates.includes(s)?'<span class="newtag">NEW</span>':'';
+  $('camp2').innerHTML=`
+  <div class="card camp" style="--c:#1F8A70">
+    <span class="lv">1 · Campaign</span>
+    <div class="code"><span>${GR.campaign}</span><button onclick="cp(this,'${GR.campaign}')">Copy</button></div>
+    <div class="chips" style="margin-top:10px"><span class="chip">App installs</span><span class="chip">1 – 31 Jan</span><span class="chip">${esc(GR.budget)}</span><span class="chip">${esc(GR.target)}</span></div>
+    <p class="mut" style="font-size:13px;margin:8px 0 0">${esc(GR.why)}</p>
+  </div>
+  <div class="lvl"><span class="lv">2 · Ad set</span></div>
+  <div class="card camp" style="--c:#1F8A70">
+    <h3>GR1 · Hindi greetings</h3>
+    <div class="code"><span>${GR.adset}</span><button onclick="cp(this,'${GR.adset}')">Copy</button></div>
+    <div class="gstats"><div><b>10</b>Hindi states</div><div><b>30 – 65+</b>all genders</div><div><b>Hindi</b>video language</div><div><b>Broad</b>targeting</div></div>
+    <div class="chips">${GR.states.map(s=>`<span class="chip">${s}${nw(s)}</span>`).join('')}</div>
+    <p class="mut" style="font-size:12px;margin:8px 0 0">${esc(GR.locOut)}</p>
+    <table class="gt2" style="margin-top:12px"><thead><tr><th style="width:80px">Age</th><th>Who</th><th style="width:60px">Ad</th></tr></thead><tbody>${GR.age.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+  </div>
+  <div class="lvl"><span class="lv">3 · Ads (2, both all month)</span></div>
+  <div class="grid g2">${GR.ads.map((ad,k)=>grAd(ad,k)).join('')}</div>
+  <div class="card" style="margin-top:16px"><b>Rules and tracking</b><div class="kv" style="grid-template-columns:120px 1fr">${GR.rules.map(([k,v])=>`<b>${esc(k)}</b><div>${esc(v)}</div>`).join('')}</div></div>
+  <details><summary>All settings</summary><div class="set">${GR.settings.map(([k,v])=>`<div>${esc(k)}</div><div>${esc(v)}</div>`).join('')}</div></details>`;
+}
+drawGreetings();
+function showCamp(n){
+  document.querySelectorAll('#cswitch button').forEach(b=>b.classList.toggle('sel',b.dataset.c===String(n)));
+  $('camp1').hidden = n!==1; $('camp2').hidden = n!==2;
+}
+$('cswitch').onclick=e=>{const b=e.target.closest('button'); if(b) showCamp(+b.dataset.c);};
+
+
+/* ---------- WEEKS ---------- */
+const WEEKS=[
+ {k:'W0',l:'22–31 Dec',t:'Set-up',cum:0,target:'Ready to launch',tasks:['Confirm app languages, audio language, ₹2 offer and SDK events','Check SDK events in Events Manager → Test events','Make the 8 launch ads first: V01 in Hindi, Telugu, Tamil; V02 in Hindi, Telugu, Tamil; V06 in Hindi (+ 4:5 versions)','Then make V04 festival (Hindi, Telugu) for 8 Jan, and the spare videos. Tamil: only V01 and V02','Greetings: make V09 and V10 in Hindi (+ 4:5 versions); confirm which greeting types are live in the app','Native-speaker check of Telugu, Tamil, Marathi, Gujarati lines','Translate the Play Store listing','Build Campaign 1 (4 ad sets, 2 ads each) and Campaign 2 Greetings (1 ad set, 2 ads), schedule 1 Jan 00:00, submit by 29 Dec','Fix any rejected ad by 31 Dec using safer lines','Add prepaid funds / raise payment limit'],b:'—'},
+ {k:'W1',l:'1–7 Jan',t:'Learning',cum:1500,target:'1,500 installs · 5 paid',tasks:['All 4 ad sets + Greetings GR1 at ₹500. No edits for 72 hours (until 4 Jan)','Daily 10:30 AM check of yesterday','Pause only broken ads (rejected, CTR < 0.5% after 3,000 impressions)','4 Jan: first read by ad set, ad and state'],b:'₹500 × 4 ad sets = ₹2,000/day → ₹14,000 · + Greetings ₹500/day → ₹3,500'},
+ {k:'W2',l:'8–14 Jan',t:'Festival + optimise',cum:3700,target:'2,200 installs (3,700 total) · 20 paid',tasks:['8 Jan: add Ad 3 (V04 festival) to AS1, AS2 and AS3. AS4 keeps its 2 ads','Pause a losing ad (rules below) and replace it with that ad set\'s next spare video','Ad sets with CPI ≤ ₹7 for 3 days → ₹600 (Greetings GR1: CPI ≤ ₹6.5)','Review age/gender; change videos, not targeting'],b:'≈ ₹2,300/day → ₹16,100 · + Greetings ≈ ₹4,000'},
+ {k:'W3',l:'15–21 Jan',t:'Scale',cum:6300,target:'2,600 installs (6,300 total) · 30 paid',tasks:['Winning ad sets to ₹700','Swap in spare videos where frequency > 2.5','Pause Ad 3 (V04): AS3 after 17 Jan, AS1/AS2 after 20 Jan','Test cost per result goal ₹8 on the best ad set only','15 Jan: behind-target check'],b:'≈ ₹2,600/day → ₹18,200 · + Greetings ≈ ₹4,600'},
+ {k:'W4',l:'22–31 Jan',t:'Push to target',cum:10000,target:'3,700 installs (10,000 total) · 45 paid',tasks:['Keep the lowest-CPI ad sets at ₹700','Make 2 new versions of the best ad (new first 3 seconds, same body). Greetings: 1 new version of the winning ad','Late-January students/parents angle (MED, use the safer line)','29 Jan: decide February budget'],b:'≈ ₹2,600/day → ₹26,000 · + Greetings ≈ ₹6,500'},
+];
+
+$('steps').innerHTML=WEEKS.map((w,i)=>`<button class="step" data-i="${i}"><div class="dot">${w.k}</div><div class="lb">${w.l}<br>${w.t}</div></button>`).join('');
+$('steps').onclick=e=>{const b=e.target.closest('.step'); if(b) showWeek(+b.dataset.i);};
+function showWeek(i){
+  const w=WEEKS[i]; document.querySelectorAll('.step').forEach((s,j)=>s.classList.toggle('on',j===i));
+  $('weekInfo').innerHTML=`<b>${w.k} · ${w.l} · ${w.t}</b><div class="progress"><i style="width:${w.cum/100}%"></i></div><small>${w.cum.toLocaleString('en-IN')} / 10,000 installs by end of week</small><ul class="tasks">${w.tasks.map(t=>`<li>${t}</li>`).join('')}</ul><p><span class="pill o">Target: ${w.target}</span></p>`;
+  $('weekBudget').innerHTML=`<div class="big" style="font-size:22px;font-weight:700;margin:8px 0;color:var(--saffron-d)">${w.b}</div><small>Raise an ad set by at most 20% at a time (₹500 → ₹600 → ₹700). Bigger jumps restart Meta's learning.</small>`;
+}
+showWeek(1);
+const RULES=[['Ad: 3,000+ impressions, CTR < 0.8%','Pause; replace with the next spare video'],['Ad: ₹250+ spent, CPI > ₹14','Pause; replace with the next spare video'],['Ad: CPI > 1.5× its ad set average after ₹400','Pause; replace with the next spare video'],['Ad set: CPI ≤ ₹7 for 3 days','+20% budget (to max ₹700)'],['Ad set: CPI ₹7–10','Hold; add a spare video as a 3rd ad'],['Ad set: CPI > ₹12 for 3 days','Swap in 2 spare videos; check the store page in that language'],['Ad set: CPI > ₹15 after week 2','Drop to ₹500; move money to the best ad set'],['Link CPC > ₹7','Fix the first 3 seconds'],['CPC < ₹4.5 but < 35% of clicks install','Fix Play Store screenshots and description'],['Frequency > 2.5 in 7 days','Add a spare video'],['A state costs 2× for 7 days','Remove that state from its ad set'],['AS4 (Tamil) ad paused','No spare: the other AS4 ad runs alone'],['Greetings GR1 ad paused','No spare: the other GR1 ad runs alone; new hook on the winner in week 4']];
+$('rules').innerHTML=RULES.map(([a,b])=>`<div class="card rule"><div class="if">IF ${a}</div><div class="then">→ ${b}</div></div>`).join('');
+
+const start = location.hash.slice(1).split('/');
+if (start[0] === 'campaigns' && start[1] === 'greetings') showCamp(2);
+else if (start[0] === 'campaigns' && start[1]) { asSel = Math.min(3, Math.max(0, +start[1] - 1)); drawAdSet(); }
+if (start[0] === 'videos' && start[1]) { cur = Math.max(0, CONCEPTS.findIndex(c => c.title.startsWith(start[1]))); lang = start[2] || 'hin'; idx = +(start[3] || 0); renderVideo(); }
+go(TABS.some(t => t[0] === start[0]) ? start[0] : 'overview');
+setTimeout(() => window.scrollTo(0, 0), 60);
+</script>
+</body>
+</html>
